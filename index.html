@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>斐波那契数列可视化</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="stage-band" aria-labelledby="page-title">
+        <div class="stage-copy">
+          <p class="kicker">Fibonacci Sequence</p>
+          <h1 id="page-title">斐波那契数列</h1>
+          <p class="intro">
+            从 1、1 开始，每一项都来自前两项相加。比例逐步逼近黄金分割，
+            旋涡、花序、贝壳与枝叶的节奏，也常在相似的生长逻辑中显影。
+          </p>
+        </div>
+
+        <div class="visual-workbench">
+          <section class="canvas-panel" aria-label="斐波那契可视化画布">
+            <canvas id="fibonacciCanvas"></canvas>
+          </section>
+
+          <aside class="control-panel" aria-label="可视化控制">
+            <div class="panel-section">
+              <div class="section-heading">
+                <span>形态</span>
+                <strong id="modeLabel">黄金螺旋</strong>
+              </div>
+              <div class="mode-grid" id="modeGrid">
+                <button class="mode-button active" type="button" data-mode="spiral" aria-pressed="true">
+                  <span class="mode-icon">◎</span>
+                  <span>螺旋</span>
+                </button>
+                <button class="mode-button" type="button" data-mode="sunflower" aria-pressed="false">
+                  <span class="mode-icon">✺</span>
+                  <span>花序</span>
+                </button>
+                <button class="mode-button" type="button" data-mode="shell" aria-pressed="false">
+                  <span class="mode-icon">◔</span>
+                  <span>贝壳</span>
+                </button>
+                <button class="mode-button" type="button" data-mode="branch" aria-pressed="false">
+                  <span class="mode-icon">⌁</span>
+                  <span>分枝</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="panel-section">
+              <label class="range-row" for="termsRange">
+                <span>项数</span>
+                <strong><span id="termsValue">11</span> 项</strong>
+              </label>
+              <input id="termsRange" type="range" min="4" max="16" value="11" />
+            </div>
+
+            <div class="panel-section metrics">
+              <div>
+                <span>当前项</span>
+                <strong id="currentTerm">89</strong>
+              </div>
+              <div>
+                <span>相邻比值</span>
+                <strong id="ratioValue">1.618</strong>
+              </div>
+              <div>
+                <span>黄金角</span>
+                <strong>137.5°</strong>
+              </div>
+            </div>
+
+            <div class="panel-section sequence-wrap">
+              <span class="section-label">数列</span>
+              <div class="sequence-list" id="sequenceList" aria-label="斐波那契数列"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="principle-band" aria-labelledby="principle-title">
+        <div class="principle-copy">
+          <p class="kicker">Growth Logic</p>
+          <h2 id="principle-title">简单递推，复杂秩序</h2>
+          <p>
+            斐波那契数列的递推式是 F(n)=F(n-1)+F(n-2)。当项数增大，
+            F(n)/F(n-1) 会稳定靠近 1.618...，这个比例让局部生长保持连续，
+            又能让整体结构自然扩张。
+          </p>
+        </div>
+        <div class="formula-strip" aria-label="斐波那契规律">
+          <div>
+            <span>递推</span>
+            <strong>1, 1, 2, 3, 5, 8...</strong>
+          </div>
+          <div>
+            <span>比例</span>
+            <strong>F(n) / F(n-1) → φ</strong>
+          </div>
+          <div>
+            <span>角度</span>
+            <strong>360° / φ² ≈ 137.5°</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="nature-band" aria-labelledby="nature-title">
+        <div class="section-topline">
+          <div>
+            <p class="kicker">Patterns In Nature</p>
+            <h2 id="nature-title">自然界中的相似韵律</h2>
+          </div>
+          <p>
+            这些图形不是说自然界所有形态都严格等于斐波那契数列，
+            而是展示一种常见的空间安排：在生长、分布和扩张之间寻找高效的平衡。
+          </p>
+        </div>
+
+        <div class="nature-grid">
+          <article class="nature-card">
+            <div class="mini-visual sunflower-mini"></div>
+            <h3>向日葵花序</h3>
+            <p>种子沿黄金角排布，能减少重叠，形成顺逆两个方向的螺旋族。</p>
+          </article>
+          <article class="nature-card">
+            <div class="mini-visual shell-mini"></div>
+            <h3>贝壳曲线</h3>
+            <p>对数螺旋在扩大时保留形状，像持续生长却不破坏整体比例。</p>
+          </article>
+          <article class="nature-card">
+            <div class="mini-visual leaf-mini"></div>
+            <h3>叶序与枝叶</h3>
+            <p>错开的角度让叶片更均匀地接收光照，也让空间填充更充分。</p>
+          </article>
+          <article class="nature-card">
+            <div class="mini-visual storm-mini"></div>
+            <h3>旋涡结构</h3>
+            <p>尺度增长与旋转同时发生时，常出现接近黄金螺旋的视觉节奏。</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
